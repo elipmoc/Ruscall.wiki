@@ -26,3 +26,17 @@ infixl 1 \+
 これは\+が\*より優先して計算されることを示している。
 
 infixは上書きできる。
+
+## BNF
++は1回以上
+
+{}は0回以上を表す
+
+```
+<program>:= { <infix> | <expr> |<skip>}
+<expr>   := <num> { <op> <num> }
+<infix>  := 'infixr' | 'infixl'
+<op>     := '+' | '-' | '/' | '*'
+<num>    := [0-9]+
+<skip>   := '\n' | ' ' | '\t'
+```
