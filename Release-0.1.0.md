@@ -36,8 +36,9 @@ infixは上書きできる。
 <program> := {<stmt>}
 <stmt>    := <infix> | <expr> |<skip>
 <expr>    := <num> { <op> <num> }
-<infix>   := 'infixr' | 'infixl'
+<infix>   := ('infixr' | 'infixl') <space>+ <num> <space>+ <op>
 <op>      := '+' | '-' | '/' | '*'
 <num>     := [0-9]+
-<skip>    := '\n' | ' ' | '\t'
+<skip>    := '\n' | <space>
+<space>   := ' ' | '\t'
 ```
