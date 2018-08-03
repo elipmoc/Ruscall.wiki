@@ -34,7 +34,7 @@ infixは上書きできる。
 
 ```
 <program> := {<stmt>}
-<stmt>    := <infix> | <expr> |<skip>
+<stmt>    := {<skip>} ( <infix> | <expr> ) {<skip>}
 <expr>    := <num> { <op> <num> }
 <infix>   := ('infixr' | 'infixl') <space>+ <num> <space>+ <op>
 <op>      := '+' | '-' | '/' | '*'
