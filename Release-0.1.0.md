@@ -33,12 +33,13 @@ infixは上書きできる。
 {}は0回以上を表す
 
 ```
-<program> := {<stmt>}
-<stmt>    := {<skip>} ( <infix> | <expr> ) {<skip>}
-<expr>    := <num> { <op> <num> }
-<infix>   := ('infixr' | 'infixl') <space>+ <num> <space>+ <op>
-<op>      := '+' | '-' | '/' | '*'
-<num>     := [0-9]+
-<skip>    := '\n' | <space>
-<space>   := ' ' | '\t'
+<program>  := {<stmt>}
+<stmt>     := <skip_many> ( <infix> | <expr> ) <skip_many>
+<expr>     := <num> <skip_many> { <op> <skip_many> <num> <skip_many> }
+<infix>    := ('infixr' | 'infixl') <space>+ <num> <space>+ <op>
+<op>       := '+' | '-' | '/' | '*'
+<num>      := [0-9]+
+<skip>     := '\n' | <space>
+<skip_many>:= {<skip>}
+<space>    := ' ' | '\t'
 ```
