@@ -22,3 +22,6 @@ add x y = x + y
 
 ## 使用例
 print (add 4 5)
+
+## BNF
+また今度
