@@ -33,14 +33,15 @@ print (add 4 5)
 
 ```
 <program>  := {<stmt>}
-<def_func> := <id> {<skip_many> <id>} <skip_many> '=' <expr>
+<stmt>     := <skip_many> ( <infix> | <expr_app> | <def_func>) <skip_many> ';'
+<def_func> := <id> {<skip_many> <id>} <skip_many> '=' <skip_many> <expr_app>
 <id>       := [a-z]{ [a-z] | [0-9] | '_' }
-<stmt>     := <skip_many> ( <infix> | <expr> ) <skip_many>
-<expr>     := <term> <skip_many> { <op> <skip_many> <term> <skip_many> } ';'?
+<expr_app> := <expr> { <expr> }
+<expr>     := <term> <skip_many> { <op> <skip_many> <term> <skip_many> } 
 <infix>    := ('infixr' | 'infixl') <space>+ <num> <space>+ <op>
 <op>       := '+' | '-' | '/' | '*'
 <term>     := <num> | <id> | <paren>
-<paren>    := '(' <expr> ')'
+<paren>    := '(' <expr_app> ')'
 <num>      := [0-9]+
 <skip>     := '\n' | <space>
 <skip_many>:= {<skip>}
