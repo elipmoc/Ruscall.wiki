@@ -24,4 +24,19 @@ add x y = x + y
 print (add 4 5)
 
 ## BNF
-また今度
+
+```
+<program>  := {<stmt>}
+<def_func> := <id> {<skip_many> <id>} <skip_many> '=' <expr>
+<id>       := [a-z]{ [a-z] | [0-9] | '_' }
+<stmt>     := <skip_many> ( <infix> | <expr> ) <skip_many>
+<expr>     := <term> <skip_many> { <op> <skip_many> <term> <skip_many> } ';'?
+<infix>    := ('infixr' | 'infixl') <space>+ <num> <space>+ <op>
+<op>       := '+' | '-' | '/' | '*'
+<term>     := <num> | <id> | <paren>
+<paren>    := '(' <expr> ')'
+<num>      := [0-9]+
+<skip>     := '\n' | <space>
+<skip_many>:= {<skip>}
+<space>    := ' ' | '\t'
+```
