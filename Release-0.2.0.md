@@ -25,6 +25,11 @@ print (add 4 5)
 
 ## BNF
 
++は1回以上
+
+{}は0回以上を表す
+?は0 or 1回を表す
+
 ```
 <program>  := {<stmt>}
 <def_func> := <id> {<skip_many> <id>} <skip_many> '=' <expr>
