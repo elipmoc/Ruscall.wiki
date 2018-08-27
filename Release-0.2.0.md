@@ -51,7 +51,7 @@ print (add 4 5)
 ## 操作的意味論
 
 ```
-V=i32
+V = i32
 t := V
      t1 op t2 (s.t t1とt2はtの元)
 op := +
@@ -59,7 +59,7 @@ op := +
       *
       /
 
-t1 ↓ V
+V ↓ V
 t1 op t2 ↓ V (s.t t1 ↓ V かつ t2 ↓ V)
 
 ```
