@@ -59,8 +59,8 @@ op := +
       *
       /
 
-V => V
-t1 op t2 => V op V
-V op V => V
+V ↓ V
+t1 op t2 ↓ V op V
+V op V ↓ V
 
 ```
