@@ -59,8 +59,7 @@ op := +
       *
       /
 
-V ↓ V
-t1 op t2 ↓ V op V
-V op V ↓ V
+t1 ↓ V
+t1 op t2 ↓ V (s.t t1 ↓ V かつ t2 ↓ V)
 
 ```
