@@ -52,14 +52,16 @@ print (add 4 5)
 
 ```
 V = i32
+
 t := V
      t1 op t2 (s.t t1とt2はtの元)
+
 op := +
       -
       *
       /
 
-V ↓ V
+v1 ↓ V(s.t v1はVの元)
 t1 op t2 ↓ V (s.t t1 ↓ V かつ t2 ↓ V)
 
 ```
