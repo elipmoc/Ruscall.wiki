@@ -48,20 +48,33 @@ print (add 4 5)
 <space>    := ' ' | '\t'
 ```
 
-## 操作的意味論
+## 式の操作的意味論
 
-```
-V = i32
+```  
+n∈Nについて、
+tn∈t, vn∈v
+とする
 
-t := V ∪
-     t1 op t2 (s.t t1とt2はtの元)
+op := <op>
 
-op := +
-      -
-      *
-      /
+t  := 
+     n∈i32 //数値
+     x∈<id> //変数
+     λx.t //ラムダ抽象
+     t t //関数適応
 
-v1 ↓ V(s.t v1はVの元)
-t1 op t2 ↓ V (s.t t1 ↓ V かつ t2 ↓ V)
+tt :=
+     t
+     t op tt  //二項演算
 
+
+v  := n
+     x
+     λx.t
+
+v1 => v1
+t1 op t2 op tt3 => v3 op tt3 (s.t t1=>v1 and t2=>v2)
+t1 op t2 => v3 (s.t t1=>v1 and t2=>v2)
+t1 t2 => v1 t2 (s.t t1 => v1)
+ 
 ```
