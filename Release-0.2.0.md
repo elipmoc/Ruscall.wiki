@@ -51,30 +51,38 @@ print (add 4 5)
 ## 式の操作的意味論
 
 ```  
-n∈Nについて、
-tn∈t, vn∈v
-とする
+//構文------------------------
 
-op := <op>
+op := +や/などの記号
 
 t  := 
      n∈i32 //数値
      x∈<id> //変数
-     λx.t //ラムダ抽象
+　　 λx.t //ラムダ抽象
      t t //関数適応
+     (tt)
 
 tt :=
      t
-     t op tt  //二項演算
-
+     tt op tt
 
 v  := n
-     x
-     λx.t
+      x
+      λx.t
 
-v1 => v1
-t1 op t2 op tt3 => v3 op tt3 (s.t t1=>v1 and t2=>v2)
-t1 op t2 => v3 (s.t t1=>v1 and t2=>v2)
-t1 t2 => v1 t2 (s.t t1 => v1)
+//評価---------------------------
+
+//演算子適応
+tt1 op tt2 => tt1  op tt2' (tt2=>tt2')
+tt1 op v2  => tt1' op v2   (tt1=>tt1')
+v1  op v2  => v3
+
+//関数適応
+t1 t2 => t1' t2 (t1 => t1')
+(λx.t12) t2 =>[x->t2]t12
+
+//括弧
+(tt)=>(tt') (tt=>tt')
+(v) =>v
  
 ```
