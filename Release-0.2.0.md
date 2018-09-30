@@ -32,16 +32,16 @@ print (add 4 5)
 ?は0 or 1回を表す
 
 ```
-<program>  := {<stmt>}
-<stmt>     := <skip_many> ( <infix> | <expr_app> | <def_func>) <skip_many> ';'
-<def_func> := <id> {<skip_many> <id>} <skip_many> '=' <skip_many> <expr_app>
+<program>  := {<stmt>} <skip_many>
+<stmt>     := <skip_many> ( <infix> | <def_func>) <skip_many> ';'
+<def_func> := <id> {<skip_many> <id>} <skip_many> '=' <skip_many> <expr>
 <id>       := [a-z]{ [a-z] | [0-9] | '_' }
-<expr_app> := <expr> { <expr> }
-<expr>     := <term> <skip_many> { <op> <skip_many> <term> <skip_many> } 
+<expr>     := <expr_app> <skip_many> { <op> <skip_many> <expr_app> <skip_many> }
+<expr_app> := <term> {<skip_many> <term> }
 <infix>    := ('infixr' | 'infixl') <space>+ <num> <space>+ <op>
 <op>       := '+' | '-' | '/' | '*'
 <term>     := <num> | <id> | <paren>
-<paren>    := '(' <expr_app> ')'
+<paren>    := '(' <skip_many> <expr_app> ')'
 <num>      := [0-9]+
 <skip>     := '\n' | <space>
 <skip_many>:= {<skip>}
