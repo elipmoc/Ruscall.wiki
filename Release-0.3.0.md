@@ -42,7 +42,12 @@ main= print 5;
 ## BNF
 ```
 <program>       := {<stmt>} <skip_many>
-<stmt>          := <skip_many> ( <infix> | <def_func> | <dec_func>) <skip_many> ';'
+<stmt>          := <skip_many> (
+                        <infix> |
+                        <def_func> |
+                        <dec_func> |
+                        <exturn_dec_func>
+                   ) <skip_many> ';'
 <def_func>      := <id> {<skip_many> <id>} <skip_many> '=' <skip_many> <expr>
 <id>            := [a-z]{ [a-z] | [0-9] | '_' }
 <expr>          := <expr_app> <skip_many> { <op> <skip_many> <expr_app> <skip_many> }
@@ -61,4 +66,6 @@ main= print 5;
 <ty_paren>      := '(' <skip_many> <ty_term> <skip_many> ')'
 <ty_func>       := <ty_term> ( <skip_many> '->' <skip_many> <ty_term> )+
 <dec_func>      := <id> <skip_many> '::' <skip_many> <ty_func>
+<exturn_dec_func>
+                := 'ex' <skip_many> <dec_func>
 ```
