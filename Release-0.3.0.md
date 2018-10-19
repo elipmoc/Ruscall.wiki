@@ -20,11 +20,14 @@
 ## 関数の型指定
 
 ```
-add::int->int->int;
+add::Int32->Int32->Int32;
 add x y =x+y;
 
-print_five::()->int;
+print_five::()->Int32;
 print_five x = print 5;
+
+hoge::(Fn Int32->Int32)->Int32;
+hoge f = f 5 + 1;
 ```
 
 ## 外部関数宣言
@@ -54,16 +57,18 @@ main= print 5;
 <expr_app>      := <term> {<skip_many> <term> }
 <infix>         := ('infixr' | 'infixl') <space>+ <num> <space>+ <op>
 <op>            := '+' | '-' | '/' | '*'
-<term>          := <num> | <id> | <paren>
+<term>          := <num> | <id> | <paren> | <tuple>
 <paren>         := '(' <skip_many> <expr> ')'
 <num>           := [0-9]+
+<tuple>         := '(' <skip_many> [<expr> {',' <skip_many> <expr>} [',' <skip_many>]] ')'
 <skip>          := '\n' | <space>
 <skip_many>     := {<skip>}
 <space>         := ' ' | '\t'
-<ty_term>       := 'Int32'| <ty_paren> | <ty_func_pointer>
+<ty_term>       := 'Int32'| <ty_paren> |<ty_tuple>| <ty_func_pointer>
 <ty_func_pointer>
                 := 'Fn' <skip_many> <ty_func>
 <ty_paren>      := '(' <skip_many> <ty_term> <skip_many> ')'
+<ty_tuple>      := '(' <skip_many> [<ty_term> <skip_many> {',' <skip_many> <ty_term> <skip_many>} [',' <skip_many>]] ')'
 <ty_func>       := <ty_term> ( <skip_many> '->' <skip_many> <ty_term> )+
 <dec_func>      := <id> <skip_many> '::' <skip_many> <ty_func>
 <exturn_dec_func>
