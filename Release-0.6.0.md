@@ -32,6 +32,17 @@ struct Point{x:Int32,y:Int32};
 Point x y = (x,y);//実体はただのタプル
 ```
 ## タプルのプロパティアクセスの実装
+タプルは.添え字で要素にアクセスできる
+```
+main=(4,5).1; // return 5
+```
 ## 構造体のプロパティアクセスの実装
+```
+struct Point{x:Int32,y:Int32};
+main = Point{x=4,y=5}.0 //return 4  
+main = Point{x=4,y=5}.1 //return 5  
+main = Point{x=4,y=5}.x //これは Point{x=4,y=5}.0に置き換わる
+```
+
 ## main関数が無いとコンパイルエラーにする
 ## 出力されるファイルの名前を指定できるように
