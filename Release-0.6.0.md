@@ -45,4 +45,20 @@ main = Point{x=4,y=5}.x //これは Point{x=4,y=5}.0に置き換わる
 ```
 
 ## main関数が無いとコンパイルエラーにする
+main関数が無いと……。
+```
+compile error!
+
+position:
+line:1 column:1
+
+message:
+not found main function!
+```
+となるように
 ## 出力されるファイルの名前を指定できるように
+
+```
+cargo run -- -build input.rsc output
+```
+でoutput.exe またはoutput.outが出力されるようになる。
